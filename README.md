@@ -1,5 +1,7 @@
 # CryptoMarkets: crypto exchange listings API and MCP server
 
+[![CryptoMarkets MCP connector](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings/badges/score.svg)](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings)
+
 Free, no key. Listings, delistings and delisting warnings announced by crypto exchanges
 (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Coinbase, Kraken and others),
 read from the exchanges' own announcement pages by [cryptomarkets.cc](https://cryptomarkets.cc).
