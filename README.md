@@ -1,0 +1,71 @@
+# CryptoMarkets: crypto exchange listings API and MCP server
+
+Free, no key. Listings, delistings and delisting warnings announced by crypto exchanges
+(Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Coinbase, Kraken and others),
+read from the exchanges' own announcement pages by [cryptomarkets.cc](https://cryptomarkets.cc).
+
+Every item carries the exchange, the event (listing, delisting or warning), the market
+(spot, futures, margin, convert, tradfi), the tickers named in the announcement, the time it
+takes effect when the exchange states it, the publication time (UTC), the measured delay until
+CryptoMarkets read it, and a link to the exchange's own announcement.
+
+## JSON API
+
+```
+GET https://cryptomarkets.cc/v1/listings
+```
+
+No key, no sign-up, CORS open. The last 30 days, rebuilt at most every 30 minutes.
+Field reference and terms: <https://cryptomarkets.cc/developers>
+
+```bash
+curl -s https://cryptomarkets.cc/v1/listings | jq '.items[0]'
+```
+
+## MCP server (for AI agents)
+
+A remote Model Context Protocol server, Streamable HTTP, no key:
+
+```
+https://cryptomarkets.cc/mcp
+```
+
+Listed in the official MCP Registry as `cc.cryptomarkets/exchange-listings`.
+
+Tools:
+
+| Tool | What it answers |
+|---|---|
+| `crypto_listings` | What exchanges listed or delisted (filters: event, exchange, asset, market, upcoming, days) |
+| `exchange_announcements` | The newest official notices of an exchange (listing, delisting, maintenance, product) |
+
+Claude Code:
+
+```bash
+claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
+```
+
+Any client that takes a remote MCP server: add the URL above.
+
+## Pages for people
+
+- Listings and delistings: <https://cryptomarkets.cc/listings>
+- Calendar of what takes effect when: <https://cryptomarkets.cc/listings/calendar>
+- Coins at delisting risk (exchange warning notices): <https://cryptomarkets.cc/delistings/risk>
+- Exchanges compared: <https://cryptomarkets.cc/listings/compare>
+- Markdown and RSS forms of every page, and an overview for language models: <https://cryptomarkets.cc/llms.txt>
+
+## Embed
+
+```html
+<iframe src="https://cryptomarkets.cc/embed/listings" width="100%" height="420" style="border:0" loading="lazy" title="Latest crypto listings"></iframe>
+```
+
+## Terms
+
+Free to use, also commercially. Credit CryptoMarkets with a link to https://cryptomarkets.cc
+when you publish the data. The announcements belong to the exchanges; each item links to the
+original. The assets, market and effective time are read from the announcement's title by fixed
+rules: for anything that moves money, open the exchange's own page.
+
+Contact: contact@cryptomarkets.cc
