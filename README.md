@@ -20,6 +20,8 @@ GET https://cryptomarkets.cc/v1/listings
 No key, no sign-up, CORS open. The last 30 days, rebuilt at most every 30 minutes.
 Field reference and terms: <https://cryptomarkets.cc/developers>
 
+The other exchange notices (deposits and withdrawals suspended or resumed, network upgrades, token swaps, futures rule changes, splits and dividends of tokenized stocks): `GET https://cryptomarkets.cc/v1/notices`
+
 ```bash
 curl -s https://cryptomarkets.cc/v1/listings | jq '.items[0]'
 ```
@@ -40,6 +42,7 @@ Tools:
 |---|---|
 | `crypto_listings` | What exchanges listed or delisted (filters: event, exchange, asset, market, upcoming, days) |
 | `exchange_announcements` | The newest official notices of an exchange (listing, delisting, maintenance, product) |
+| `exchange_notices` | Wallet suspensions, network upgrades and token swaps, futures rule changes, stock splits and dividends (filters: kind, exchange, asset, days) |
 
 Claude Code:
 
