@@ -20,6 +20,8 @@ GET https://cryptomarkets.cc/v1/listings
 No key, no sign-up, CORS open. The last 30 days, rebuilt at most every 30 minutes.
 Field reference and terms: <https://cryptomarkets.cc/developers>
 
+A free API key (sign in on the site, then make it at https://cryptomarkets.cc/developers#key) returns data rebuilt within a minute of a new exchange announcement. Send it as a header: Authorization: Bearer YOUR_KEY. The MCP server takes the same header. Without a key everything works as before.
+
 The other exchange notices (deposits and withdrawals suspended or resumed, network upgrades, token swaps, futures rule changes, splits and dividends of tokenized stocks): `GET https://cryptomarkets.cc/v1/notices`
 
 ```bash
