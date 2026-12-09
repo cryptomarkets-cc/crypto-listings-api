@@ -56,13 +56,133 @@ Tools:
 | `exchange_notices` | Wallet suspensions, network upgrades and token swaps, futures rule changes, stock splits and dividends (filters: kind, exchange, asset, days) |
 | `asset_markets` | Which exchanges list a coin: spot quotes and perpetual contracts from the exchanges' public pair lists (input: asset) |
 
-Claude Code:
+### Connect from your client
+
+One URL for every client, no key and no sign-in: `https://cryptomarkets.cc/mcp` (Streamable HTTP). Each snippet below follows the
+client's own documentation as read on 2026-12-10.
+
+**Claude Code**
 
 ```bash
 claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 ```
 
-Any client that takes a remote MCP server: add the URL above.
+**Claude (desktop and web):** Customize > Connectors > Add custom connector, paste the URL, choose "No sign-in".
+
+**ChatGPT (developer mode):** Add custom MCP server, paste the URL, Authentication "No authentication".
+
+**Cursor** (`~/.cursor/mcp.json`), **LM Studio** (Program > Install > Edit mcp.json), **Trae** (MCP settings, add manually):
+
+```json
+{ "mcpServers": { "cryptomarkets": { "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**VS Code (GitHub Copilot):** Command Palette > "MCP: Add Server" > HTTP, or in the MCP config file:
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "http", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Cline**
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "streamableHttp", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Roo Code**
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "streamable-http", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Gemini CLI** and **Qwen Code** (`~/.gemini/settings.json`, `~/.qwen/settings.json`)
+
+```bash
+gemini mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
+qwen mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
+```
+
+```json
+{ "mcpServers": { "cryptomarkets": { "httpUrl": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Kimi Code CLI**
+
+```bash
+kimi mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
+```
+
+**OpenAI Codex CLI** (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.cryptomarkets]
+url = "https://cryptomarkets.cc/mcp"
+```
+
+**Zed** (`settings.json`)
+
+```json
+{ "context_servers": { "cryptomarkets": { "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Continue** (`config.yaml`)
+
+```yaml
+mcpServers:
+  - name: cryptomarkets
+    type: streamable-http
+    url: https://cryptomarkets.cc/mcp
+```
+
+**LibreChat** (`librechat.yaml`)
+
+```yaml
+mcpServers:
+  cryptomarkets:
+    type: streamable-http
+    url: https://cryptomarkets.cc/mcp
+```
+
+**Goose** (`~/.config/goose/config.yaml`)
+
+```yaml
+extensions:
+  cryptomarkets:
+    name: cryptomarkets
+    type: streamable_http
+    uri: https://cryptomarkets.cc/mcp
+    enabled: true
+```
+
+**AnythingLLM** (`anythingllm_mcp_servers.json`)
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "streamable", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Open WebUI:** Admin Settings > External Tools > add a connection, Type "MCP (Streamable HTTP)", the URL, Auth "None".
+
+**Dify:** Tools > MCP > add a server with the URL.
+
+**LangChain (Python)**
+
+```python
+from langchain_mcp_adapters.client import MultiServerMCPClient
+client = MultiServerMCPClient({"cryptomarkets": {"transport": "http", "url": "https://cryptomarkets.cc/mcp"}})
+tools = await client.get_tools()
+```
+
+**OpenAI Agents SDK (Python)**
+
+```python
+from agents import Agent
+from agents.mcp import MCPServerStreamableHttp
+async with MCPServerStreamableHttp(name="cryptomarkets", params={"url": "https://cryptomarkets.cc/mcp"}) as server:
+    agent = Agent(name="Assistant", mcp_servers=[server])
+```
+
+A client that only starts local (stdio) servers can reach the same URL through the `mcp-remote` bridge:
+`npx -y mcp-remote https://cryptomarkets.cc/mcp`
 
 ## Pages for people
 
