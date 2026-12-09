@@ -1,5 +1,7 @@
 # CryptoMarkets: crypto exchange listings API and MCP server
 
+English | [简体中文](README.zh-CN.md)
+
 [![CryptoMarkets MCP connector](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings/badges/score.svg)](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings)
 
 Free, no key. Listings, delistings and delisting warnings announced by crypto exchanges
