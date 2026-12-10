@@ -61,7 +61,8 @@ Tools:
 ### Connect from your client
 
 One URL for every client, no key and no sign-in: `https://cryptomarkets.cc/mcp` (Streamable HTTP). Each snippet below follows the
-client's own documentation as read on 2026-12-10.
+client's own documentation as read on 2026-12-10. A client that is not listed takes the same URL wherever it asks for a
+remote (HTTP) MCP server.
 
 **Claude Code**
 
@@ -73,13 +74,23 @@ claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 
 **ChatGPT (developer mode):** Add custom MCP server, paste the URL, Authentication "No authentication".
 
-**Cursor** (`~/.cursor/mcp.json`), **LM Studio** (Program > Install > Edit mcp.json), **Trae** (MCP settings, add manually):
+**Cursor** (`~/.cursor/mcp.json`), **LM Studio** (Program > Install > Edit mcp.json), **Trae** (MCP settings, add manually),
+**Kiro** (`~/.kiro/settings/mcp.json`), **Warp** (`~/.warp/.mcp.json`), **JetBrains AI Assistant** (Settings > Tools > AI Assistant >
+Model Context Protocol > Add > HTTP), **JetBrains Junie** (`~/.junie/mcp/mcp.json`), **Coze / 扣子** (扩展 > MCP > 添加自定义 MCP):
 
 ```json
 { "mcpServers": { "cryptomarkets": { "url": "https://cryptomarkets.cc/mcp" } } }
 ```
 
-**VS Code (GitHub Copilot):** Command Palette > "MCP: Add Server" > HTTP, or in the MCP config file:
+**Windsurf** (Cascade > Open MCP config file)
+
+```json
+{ "mcpServers": { "cryptomarkets": { "serverUrl": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**VS Code (GitHub Copilot):** Command Palette > "MCP: Add Server" > HTTP, or in the MCP config file. The same entry works in
+**Amazon Q Developer CLI** (the agent's `mcpServers`), **Augment Code** (Settings > MCP > Import from JSON) and
+**Tencent CodeBuddy** (`~/.codebuddy/.mcp.json`):
 
 ```json
 { "mcpServers": { "cryptomarkets": { "type": "http", "url": "https://cryptomarkets.cc/mcp" } } }
@@ -89,6 +100,12 @@ claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 
 ```json
 { "mcpServers": { "cryptomarkets": { "type": "streamableHttp", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Cherry Studio** (Settings > MCP > MCP Servers > Add > Import from JSON)
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "streamableHttp", "baseUrl": "https://cryptomarkets.cc/mcp" } } }
 ```
 
 **Roo Code**
@@ -112,6 +129,18 @@ qwen mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 
 ```bash
 kimi mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
+```
+
+**opencode**
+
+```bash
+opencode mcp add cryptomarkets --url https://cryptomarkets.cc/mcp
+```
+
+**Crush**
+
+```json
+{ "mcp": { "cryptomarkets": { "type": "http", "url": "https://cryptomarkets.cc/mcp" } } }
 ```
 
 **OpenAI Codex CLI** (`~/.codex/config.toml`)
@@ -166,6 +195,22 @@ extensions:
 
 **Dify:** Tools > MCP > add a server with the URL.
 
+**Jan:** Settings > MCP Servers > Add MCP Server, Transport "HTTP", the URL.
+
+**Msty Studio:** Toolbox > Tools > Add New Tool > HTTP, the URL.
+
+**Chatbox:** Settings > MCP > Add Server > Remote, the URL.
+
+**Raycast:** command "Install MCP Server", Transport "HTTP", the URL.
+
+**Mistral Le Chat:** Connectors > Add Connector > Custom MCP Connector, the URL, no authentication.
+
+**Perplexity (Mac app):** Plugins > Add custom > Connector > Add MCP connector, the URL, Authentication "None".
+
+**Microsoft Copilot Studio:** Tools > Add a tool > New tool > Model Context Protocol, the URL, Authentication "None".
+
+**n8n** (MCP Client Tool node): Endpoint = the URL, Server Transport "HTTP Streamable", Authentication "None".
+
 **LangChain (Python)**
 
 ```python
@@ -181,6 +226,45 @@ from agents import Agent
 from agents.mcp import MCPServerStreamableHttp
 async with MCPServerStreamableHttp(name="cryptomarkets", params={"url": "https://cryptomarkets.cc/mcp"}) as server:
     agent = Agent(name="Assistant", mcp_servers=[server])
+```
+
+**Vercel AI SDK (TypeScript)**
+
+```ts
+import { createMCPClient } from "@ai-sdk/mcp";
+const client = await createMCPClient({ transport: { type: "http", url: "https://cryptomarkets.cc/mcp" } });
+const tools = await client.tools();
+```
+
+**LlamaIndex (Python)**
+
+```python
+from llama_index.tools.mcp import BasicMCPClient, McpToolSpec
+tools = await McpToolSpec(client=BasicMCPClient("https://cryptomarkets.cc/mcp")).to_tool_list_async()
+```
+
+**Pydantic AI (Python)**
+
+```python
+from pydantic_ai import Agent
+from pydantic_ai.mcp import MCPToolset
+agent = Agent("<model>", toolsets=[MCPToolset("https://cryptomarkets.cc/mcp")])
+```
+
+**CrewAI (Python)**
+
+```python
+from crewai_tools import MCPServerAdapter
+with MCPServerAdapter({"url": "https://cryptomarkets.cc/mcp", "transport": "streamable-http"}) as tools:
+    ...
+```
+
+**Google ADK (Python)**
+
+```python
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
+toolset = McpToolset(connection_params=StreamableHTTPConnectionParams(url="https://cryptomarkets.cc/mcp"))
 ```
 
 A client that only starts local (stdio) servers can reach the same URL through the `mcp-remote` bridge:
