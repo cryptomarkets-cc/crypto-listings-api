@@ -64,6 +64,26 @@ claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 
 **Dify**：工具 > MCP > 添加服务器，填入上面的 URL。
 
+**扣子（Coze）**：扩展 > MCP > 添加自定义 MCP，粘贴：
+
+```json
+{ "mcpServers": { "cryptomarkets": { "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**腾讯云 CodeBuddy**（`~/.codebuddy/.mcp.json`）：
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "http", "url": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**Cherry Studio**：设置 > MCP > MCP 服务器 > 添加 > 从 JSON 导入：
+
+```json
+{ "mcpServers": { "cryptomarkets": { "type": "streamableHttp", "baseUrl": "https://cryptomarkets.cc/mcp" } } }
+```
+
+**通义灵码**及其他只支持本地（STDIO）服务的客户端：命令 `npx`，参数 `-y mcp-remote https://cryptomarkets.cc/mcp`。
+
 只支持本地（stdio）服务器的客户端可通过 `mcp-remote` 桥接：`npx -y mcp-remote https://cryptomarkets.cc/mcp`
 
 其余客户端（VS Code、Roo Code、Zed、Goose、Open WebUI、LibreChat、LangChain、OpenAI Agents SDK 等）的配置见 [README.md](README.md)。
