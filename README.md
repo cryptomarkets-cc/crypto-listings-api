@@ -30,6 +30,14 @@ The other exchange notices (deposits and withdrawals suspended or resumed, netwo
 curl -s https://cryptomarkets.cc/v1/listings | jq '.items[0]'
 ```
 
+Filters (optional query parameters): `exchange` (an exchange id such as `binance`), `asset` (a ticker), `event` (`listing`, `delisting`, `warning`), `market` (`spot`, `futures`, `margin`, `convert`, `tradfi`), `days` (1 to 30), `limit`, `upcoming=true`. A wrong value answers 400 with a JSON body that lists the allowed values.
+
+```bash
+curl -s "https://cryptomarkets.cc/v1/listings?exchange=binance&event=delisting&days=7" | jq '.matched, .items[].title'
+```
+
+How each line is made (sources, rules, corrections): <https://cryptomarkets.cc/methodology>
+
 Which exchanges list a coin (the public pair lists of 12 exchanges: spot quote currencies and
 perpetual contracts per exchange): `GET https://cryptomarkets.cc/v1/markets/<ticker>`
 
