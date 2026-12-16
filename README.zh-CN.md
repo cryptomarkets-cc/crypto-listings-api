@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cryptomarkets-cc-crypto-listings-api-b32169b2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cryptomarkets-cc-crypto-listings-api-b32169b2)
+
 免费，无需密钥。各大加密货币交易所（Binance、OKX、Bybit、Bitget、MEXC、KuCoin、Upbit、Bithumb、Coinbase、Kraken 等）发布的上线、下架与下架风险提示公告，由 [cryptomarkets.cc](https://cryptomarkets.cc/zh) 直接读取自交易所官方公告页。
 
 每条记录包含：交易所、事件（上线、下架或风险提示）、市场（现货、合约、杠杆、闪兑、传统金融）、公告中提到的代币、生效时间（交易所注明时）、发布时间（UTC）、CryptoMarkets 读取到该公告的实测延迟，以及交易所原始公告链接。
