@@ -1,0 +1,10 @@
+{
+  "name": "crypto-listings",
+  "version": "1.0.0",
+  "description": "Crypto exchange listings, delistings, warnings, risk tags and listing history since 2017 from the CryptoMarkets MCP server (read-only, no key).",
+  "author": { "name": "CryptoMarkets", "email": "contact@cryptomarkets.cc", "url": "https://cryptomarkets.cc" },
+  "homepage": "https://cryptomarkets.cc/developers",
+  "repository": "https://github.com/cryptomarkets-cc/crypto-listings-api",
+  "license": "MIT",
+  "keywords": ["crypto", "listings", "delistings", "exchanges", "binance", "mcp"]
+}
