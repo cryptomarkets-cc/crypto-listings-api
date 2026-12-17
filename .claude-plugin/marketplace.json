@@ -1,0 +1,12 @@
+{
+  "name": "cryptomarkets",
+  "description": "Crypto exchange listings, delistings and notices for Claude Code: a keyless read-only MCP server and a skill that knows how to query it.",
+  "owner": { "name": "CryptoMarkets", "email": "contact@cryptomarkets.cc" },
+  "plugins": [
+    {
+      "name": "crypto-listings",
+      "source": "./plugins/crypto-listings",
+      "description": "Ask about crypto exchange listings, delistings, warnings, risk tags and listing history since 2017 (17 exchanges). Read-only, no key."
+    }
+  ]
+}
