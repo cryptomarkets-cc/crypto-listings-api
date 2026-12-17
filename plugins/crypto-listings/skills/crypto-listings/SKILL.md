@@ -19,6 +19,7 @@ Data source: the `cryptomarkets` MCP server (https://cryptomarkets.cc/mcp, read-
 | The newest official notices of one exchange | `exchange_announcements` | `exchange` |
 | Counts and median delays per exchange | `exchange_stats` | `exchange` |
 | What does "Monitoring Tag" or "Assessment Zone" mean? | `glossary_term` | `slug` |
+| Which other keyless crypto MCP servers and APIs exist? | `agent_directory` | none |
 
 Without MCP, call the JSON API: `GET https://cryptomarkets.cc/v1/listings`, `/v1/listings/history`, `/v1/notices`, `/v1/notices/rosters`, `/v1/markets/{ticker}`. Calendar feed: `https://cryptomarkets.cc/listings/calendar.ics`.
 
