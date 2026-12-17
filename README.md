@@ -4,9 +4,10 @@ English | [简体中文](README.zh-CN.md)
 
 [![CryptoMarkets MCP connector](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings/badges/score.svg)](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings)
 
-Free, no key. Listings, delistings and delisting warnings announced by crypto exchanges
+Free, no key. Listings, delistings, warnings and other notices announced by crypto exchanges
 (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Coinbase, Kraken and others),
-read from the exchanges' own announcement pages by [cryptomarkets.cc](https://cryptomarkets.cc).
+read from the exchanges' own announcement pages by [cryptomarkets.cc](https://cryptomarkets.cc),
+with a listing history back to 2017.
 
 Every item carries the exchange, the event (listing, delisting or warning), the market
 (spot, futures, margin, convert, tradfi), the tickers named in the announcement, the time it
@@ -24,7 +25,7 @@ Field reference and terms: <https://cryptomarkets.cc/developers>
 
 A free API key (sign in on the site, then make it at https://cryptomarkets.cc/developers#key) returns data rebuilt within a minute of a new exchange announcement. Send it as a header: Authorization: Bearer YOUR_KEY. The MCP server takes the same header. Without a key everything works as before. Every answer says which data it is: the `tier` field of the JSON (`open` or `key`) and the `X-API-Tier` response header, which is also on a 304 answer.
 
-The other exchange notices (deposits and withdrawals suspended or resumed, network upgrades, token swaps, futures rule changes, splits and dividends of tokenized stocks): `GET https://cryptomarkets.cc/v1/notices`
+The other exchange notices (deposits and withdrawals suspended or resumed, network upgrades, token swaps, futures rule changes, splits and dividends of tokenized stocks, risk tags and zones, pre-market trading, collateral changes): `GET https://cryptomarkets.cc/v1/notices`
 
 ```bash
 curl -s https://cryptomarkets.cc/v1/listings | jq '.items[0]'
@@ -45,7 +46,14 @@ perpetual contracts per exchange): `GET https://cryptomarkets.cc/v1/markets/<tic
 curl -s https://cryptomarkets.cc/v1/markets/pepe | jq '.exchanges[] | {id, spot, perp}'
 ```
 
-OpenAPI 3.1 description of the three endpoints: <https://cryptomarkets.cc/openapi.json>
+Listing history back to 2017 (a one-time backfill of the exchanges' announcements; every answer says how far back each exchange goes):
+`GET https://cryptomarkets.cc/v1/listings/history?asset=LUNA` or `?exchange=binance&event=delisting&year=2023`
+
+Risk-tag lists rebuilt from archived notices (Binance Monitoring Tag, Upbit and Bithumb investment warnings, MEXC zones), with what happened to the tagged coins: `GET https://cryptomarkets.cc/v1/notices/rosters`
+
+Perpetual futures markets that appear on or leave derivatives venues: `GET https://cryptomarkets.cc/v1/perps`
+
+OpenAPI 3.1 description of every endpoint: <https://cryptomarkets.cc/openapi.json>
 
 ## MCP server (for AI agents)
 
@@ -61,10 +69,29 @@ Tools:
 
 | Tool | What it answers |
 |---|---|
-| `crypto_listings` | What exchanges listed or delisted (filters: event, exchange, asset, market, upcoming, days) |
+| `crypto_listings` | What exchanges listed, delisted or flagged (filters: event, exchange, asset, market, upcoming, days); with `history: true` or `year`, the archived announcements back to 2017 |
 | `exchange_announcements` | The newest official notices of an exchange (listing, delisting, maintenance, product) |
-| `exchange_notices` | Wallet suspensions, network upgrades and token swaps, futures rule changes, stock splits and dividends (filters: kind, exchange, asset, days) |
+| `exchange_notices` | Wallet suspensions, network upgrades and token swaps, futures rule changes, stock corporate actions, risk tags and zones, pre-market trading, collateral changes (filters: kind, exchange, asset, days) |
 | `asset_markets` | Which exchanges list a coin: spot quotes and perpetual contracts from the exchanges' public pair lists (input: asset) |
+| `perp_markets` | Perpetual futures markets listed or delisted on derivatives venues (filters: venue, event, asset, days) |
+| `exchange_stats` | Per exchange: notice counts and medians, each with its sample size |
+| `glossary_term` | What a term in an exchange notice means (Monitoring Tag, investment warning, assessment zone and others), with sources |
+| `agent_directory` | Keyless crypto MCP servers and APIs, with the date each last answered |
+
+### Install as a plugin or extension
+
+**Claude Code plugin** (the MCP server plus a skill that knows the tools):
+
+```
+/plugin marketplace add cryptomarkets-cc/crypto-listings-api
+/plugin install crypto-listings@cryptomarkets
+```
+
+**Gemini CLI extension:**
+
+```bash
+gemini extensions install https://github.com/cryptomarkets-cc/crypto-listings-api
+```
 
 ### Connect from your client
 
@@ -285,6 +312,12 @@ A client that only starts local (stdio) servers can reach the same URL through t
 - Calendar of what takes effect when: <https://cryptomarkets.cc/listings/calendar>
 - Coins at delisting risk (exchange warning notices): <https://cryptomarkets.cc/delistings/risk>
 - Exchanges compared: <https://cryptomarkets.cc/listings/compare>
+- Listing history by year: <https://cryptomarkets.cc/listings/2021> (and /delistings/<year>)
+- Risk-tag lists, for example the Binance Monitoring Tag: <https://cryptomarkets.cc/notices/tags/binance-monitoring-tag>
+- New and delisted perpetual markets: <https://cryptomarkets.cc/perps>
+- Data pages with CSV (delisting timelines, announcement delay, per-exchange numbers): <https://cryptomarkets.cc/data>
+- Calendar feed to subscribe to: <https://cryptomarkets.cc/listings/calendar.ics> (one exchange: /listings/<exchange>/calendar.ics)
+- Glossary of notice terms: <https://cryptomarkets.cc/glossary>
 - Markdown and RSS forms of every page, and an overview for language models: <https://cryptomarkets.cc/llms.txt>
 
 ## Embed
