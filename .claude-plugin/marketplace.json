@@ -6,7 +6,7 @@
     {
       "name": "crypto-listings",
       "source": "./plugins/crypto-listings",
-      "description": "Ask about crypto exchange listings, delistings, warnings, risk tags and listing history since 2017 (17 exchanges). Read-only, no key."
+      "description": "Ask about crypto exchange listings, delistings, warnings, risk tags and listing history since 2017. Read-only, no key."
     }
   ]
 }
