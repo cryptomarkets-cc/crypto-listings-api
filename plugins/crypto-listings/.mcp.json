@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "cryptomarkets": { "type": "http", "url": "https://cryptomarkets.cc/mcp" }
+  }
+}
