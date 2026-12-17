@@ -1,0 +1,11 @@
+{
+  "name": "crypto-listings-api",
+  "version": "1.0.0",
+  "description": "Crypto exchange listings, delistings, warnings and other notices from 17 exchanges, with history since 2017: a free read-only MCP server by CryptoMarkets (no key).",
+  "mcpServers": {
+    "cryptomarkets": {
+      "httpUrl": "https://cryptomarkets.cc/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
