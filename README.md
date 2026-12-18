@@ -4,6 +4,8 @@ English | [简体中文](README.zh-CN.md)
 
 [![CryptoMarkets MCP connector](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings/badges/score.svg)](https://glama.ai/mcp/connectors/cc.cryptomarkets/exchange-listings)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cryptomarkets-cc-crypto-listings-api-b32169b2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cryptomarkets-cc-crypto-listings-api-b32169b2)
+
 Free, no key. Listings, delistings, warnings and other notices announced by crypto exchanges
 (Binance, OKX, Bybit, Bitget, MEXC, KuCoin, Upbit, Bithumb, Coinbase, Kraken and others),
 read from the exchanges' own announcement pages by [cryptomarkets.cc](https://cryptomarkets.cc),
