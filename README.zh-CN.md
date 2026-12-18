@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-免费，无需密钥。各大加密货币交易所（Binance、OKX、Bybit、Bitget、MEXC、KuCoin、Upbit、Bithumb、Coinbase、Kraken 等）发布的上线、下架与下架风险提示公告，由 [cryptomarkets.cc](https://cryptomarkets.cc/zh) 直接读取自交易所官方公告页。
+免费，无需密钥。各大加密货币交易所（Binance、OKX、Bybit、Bitget、MEXC、KuCoin、Upbit、Bithumb、Coinbase、Kraken 等）发布的上线、下架、风险提示及其他公告，由 [cryptomarkets.cc](https://cryptomarkets.cc/zh) 直接读取自交易所官方公告页，并附带可追溯至 2017 年的上线历史。
 
 每条记录包含：交易所、事件（上线、下架或风险提示）、市场（现货、合约、杠杆、闪兑、传统金融）、公告中提到的代币、生效时间（交易所注明时）、发布时间（UTC）、CryptoMarkets 读取到该公告的实测延迟，以及交易所原始公告链接。
 
@@ -16,6 +16,8 @@ GET https://cryptomarkets.cc/v1/listings
 
 - 其他交易所公告（充提暂停与恢复、网络升级、代币置换、合约规则变更）：`GET https://cryptomarkets.cc/v1/notices`
 - 某个代币在哪些交易所上线（12 家交易所的现货计价币种与永续合约）：`GET https://cryptomarkets.cc/v1/markets/<ticker>`
+- 上线历史（一次性回填的交易所公告，最早至 2017 年；每次返回都会说明各交易所的覆盖范围）：`GET https://cryptomarkets.cc/v1/listings/history?asset=LUNA` 或 `?exchange=binance&event=delisting&year=2023`
+- 风险标签名单（Binance 观察标签、Upbit 与 Bithumb 投资警示、MEXC 专区）及被标记代币的后续结果：`GET https://cryptomarkets.cc/v1/notices/rosters`
 - OpenAPI 3.1 描述：<https://cryptomarkets.cc/openapi.json>
 
 ```bash
@@ -34,10 +36,14 @@ https://cryptomarkets.cc/mcp
 
 | 工具 | 用途 |
 |---|---|
-| `crypto_listings` | 交易所上线或下架了什么（筛选：事件、交易所、代币、市场、即将生效、天数） |
+| `crypto_listings` | 交易所上线或下架了什么（筛选：事件、交易所、代币、市场、即将生效、天数）；加上 `history: true` 或 `year` 可查询最早至 2017 年的历史公告 |
 | `exchange_announcements` | 某交易所最新的官方公告（上线、下架、维护、产品） |
 | `exchange_notices` | 充提暂停、网络升级与代币置换、合约规则变更（筛选：类型、交易所、代币、天数） |
 | `asset_markets` | 某个代币在哪些交易所上线：现货计价币种与永续合约 |
+| `perp_markets` | 衍生品平台新上线或下架的永续合约市场（筛选：平台、事件、代币、天数） |
+| `exchange_stats` | 各交易所的公告数量与中位数，均附样本量 |
+| `glossary_term` | 交易所公告中术语的含义（观察标签、投资警示、评估区等），附来源 |
+| `agent_directory` | 无需密钥的加密货币 MCP 服务器与 API，附各自最近一次响应的日期 |
 
 ### 接入方式
 
@@ -92,6 +98,7 @@ claude mcp add --transport http cryptomarkets https://cryptomarkets.cc/mcp
 
 - 上线与下架：<https://cryptomarkets.cc/zh/listings>
 - 下架：<https://cryptomarkets.cc/zh/delistings>
+- 按年份查看上线历史：<https://cryptomarkets.cc/listings/2021>（以及 /delistings/<年份>）
 - 简体中文首页：<https://cryptomarkets.cc/zh>
 - 面向语言模型的概览：<https://cryptomarkets.cc/llms.txt>
 
